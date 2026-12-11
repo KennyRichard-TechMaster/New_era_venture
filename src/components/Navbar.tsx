@@ -9,9 +9,11 @@ import logoImage from "../../logo.png";
 export default function Navbar() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setMobileServicesOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -82,7 +84,28 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="border-t border-orange-200 bg-[#fff7ed] lg:hidden">
           <div className="mx-auto max-w-7xl space-y-2 px-4 py-4 sm:px-6">
-            {navItems.map((item) => (
+            {navItems.map((item) => item.label === "Services" ? (
+              <div key={item.label}>
+                <button
+                  type="button"
+                  onClick={() => setMobileServicesOpen((open) => !open)}
+                  aria-expanded={mobileServicesOpen}
+                  className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-base font-medium ${
+                    location.pathname.startsWith("/services")
+                      ? "bg-orange-500 text-white"
+                      : "text-slate-700 hover:bg-orange-100"
+                  }`}
+                >
+                  <span>Services</span>
+                  <span aria-hidden="true" className="text-lg leading-none">{mobileServicesOpen ? "−" : "+"}</span>
+                </button>
+                {mobileServicesOpen && (
+                  <div className="mt-1 space-y-1 border-l-2 border-orange-200 pl-3">
+                    {Object.entries(serviceRoutes).map(([label, href]) => <Link key={href} to={href} className="block rounded-xl px-4 py-2 text-sm text-slate-700 hover:bg-orange-100">{label === "Brand & Graphics" ? "Branding" : label === "SEO & Growth" ? "Digital Growth" : label.replace(" & Content Production", "")}</Link>)}
+                  </div>
+                )}
+              </div>
+            ) : (
               <Link
                 key={item.label}
                 to={item.href}
@@ -95,11 +118,6 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-
-            <div className="border-t border-orange-200 pt-3">
-              <div className="px-4 pb-2 text-xs font-bold uppercase tracking-[0.2em] text-orange-600">Services</div>
-              {Object.entries(serviceRoutes).map(([label, href]) => <Link key={href} to={href} className="block rounded-xl px-4 py-2 text-sm text-slate-700 hover:bg-orange-100">{label === "Brand & Graphics" ? "Branding" : label === "SEO & Growth" ? "Digital Growth" : label.replace(" & Content Production", "")}</Link>)}
-            </div>
 
             <div className="mt-4">
               <a

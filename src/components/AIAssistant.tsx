@@ -94,6 +94,7 @@ export default function AIAssistant() {
   const [question, setQuestion] = useState("");
   const dragOffset = useRef({ x: 0, y: 0 });
   const pressOrigin = useRef({ x: 0, y: 0 });
+  const dragging = useRef(false);
   const movedDuringPress = useRef(false);
   const [messages, setMessages] = useState<Array<{ role: "user" | "assistant"; text: string }>>([
     {
@@ -151,15 +152,18 @@ export default function AIAssistant() {
   };
 
   const startDrag = (event: PointerEvent<HTMLButtonElement>) => {
+    event.preventDefault();
     const bounds = event.currentTarget.getBoundingClientRect();
     dragOffset.current = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
     pressOrigin.current = { x: event.clientX, y: event.clientY };
+    dragging.current = true;
     movedDuringPress.current = false;
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const drag = (event: PointerEvent<HTMLButtonElement>) => {
-    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    if (!dragging.current) return;
+    event.preventDefault();
     if (
       Math.abs(event.clientX - pressOrigin.current.x) < 5 &&
       Math.abs(event.clientY - pressOrigin.current.y) < 5
@@ -171,6 +175,7 @@ export default function AIAssistant() {
   };
 
   const endDrag = (event: PointerEvent<HTMLButtonElement>) => {
+    dragging.current = false;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
@@ -239,7 +244,7 @@ export default function AIAssistant() {
         </section>
       )}
 
-      <button type="button" onPointerDown={startDrag} onPointerMove={drag} onPointerUp={endDrag} onPointerCancel={endDrag} onClick={() => { if (!movedDuringPress.current) setOpen((current) => !current); }} className="assistant-float group relative flex h-20 w-20 touch-none cursor-grab items-center justify-center bg-transparent p-0 active:cursor-grabbing" aria-label={open ? "Close AI assistant" : "Open AI assistant"}>
+      <button type="button" onPointerDown={startDrag} onPointerMove={drag} onPointerUp={endDrag} onPointerCancel={endDrag} onClick={() => { if (!movedDuringPress.current) setOpen((current) => !current); }} className="assistant-float group relative flex h-20 w-20 touch-none select-none cursor-grab items-center justify-center bg-transparent p-0 active:cursor-grabbing" aria-label={open ? "Close AI assistant" : "Open AI assistant"}>
         <img src={assistantImage} alt="Open Nova AI assistant" className="h-[88px] w-auto max-w-none transition-transform duration-300 group-hover:scale-105" />
       </button>
     </div>
