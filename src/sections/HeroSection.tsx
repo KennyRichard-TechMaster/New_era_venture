@@ -9,6 +9,7 @@ import {
   Cloud,
 } from "lucide-react";
 import logoImage from "../../logo.png";
+import heroImage from "../../yesgirl-removebg-preview.png";
 
 const FONT_LINK_ID = "hero-font-link";
 const FONT_HREF =
@@ -622,7 +623,7 @@ export default function HeroSection() {
           <div className="hero__composition">
             <div className="hero__figure">
               <img
-                src="/yesgirl-removebg-preview.png"
+                src={heroImage}
                 alt="Woman celebrating success"
               />
             </div>

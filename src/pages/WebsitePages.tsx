@@ -28,6 +28,7 @@ import {
 } from "../data/siteContent";
 import { getServicePath } from "../data/serviceRoutes";
 import { servicePageCopy } from "../data/servicePages";
+import heroImage from "../../yesgirl-removebg-preview.png";
 
 function AccentBlock({ className = "" }: { className?: string }) {
   return (
@@ -134,7 +135,7 @@ export function HomePage() {
             <div className="absolute bottom-24 right-2 h-28 w-28 rounded-full border-[18px] border-slate-900/10" />
             <div className="relative w-full max-w-[560px]">
               <img
-                src="/yesgirl-removebg-preview.png"
+                src={heroImage}
                 alt="Excited business professional"
                 className="relative z-10 h-[560px] w-full object-contain object-bottom lg:h-[640px]"
               />

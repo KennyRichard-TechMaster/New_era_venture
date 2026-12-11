@@ -43,7 +43,7 @@ export default function Navbar() {
             <details key={item.label} className="group relative">
               <summary className={`inline-flex cursor-pointer list-none items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition ${location.pathname.startsWith("/services") ? "bg-orange-500 text-white shadow-md shadow-orange-500/25" : "text-slate-700 hover:bg-orange-100 hover:text-orange-900"}`}>Services</summary>
               <div className="absolute left-0 top-full z-50 mt-2 w-64 rounded-2xl border border-orange-100 bg-white p-2 shadow-xl">
-                {Object.entries(serviceRoutes).map(([label, href]) => <Link key={href} to={href} className="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700">{label === "Brand & Graphics" ? "Branding" : label === "SEO & Growth" ? "Digital Growth" : label.replace(" & Content Production", "")}</Link>)}
+                {Object.entries(serviceRoutes).map(([label, href]) => <Link key={href} to={href} onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")} className="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700">{label === "Brand & Graphics" ? "Branding" : label === "SEO & Growth" ? "Digital Growth" : label.replace(" & Content Production", "")}</Link>)}
               </div>
             </details>
           ) : (
