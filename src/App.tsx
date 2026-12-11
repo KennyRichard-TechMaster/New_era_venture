@@ -3,6 +3,7 @@ import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { Mail, Phone } from "lucide-react";
 import { isAdminLoggedIn } from "./lib/auth";
 import { contactDetails } from "./data/contactDetails";
+import { faqs, serviceList } from "./data/siteContent";
 import logoImage from "../logo.png";
 import Navbar from "./components/Navbar";
 import AIAssistant from "./components/AIAssistant";
@@ -39,6 +40,51 @@ export default function App() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": "https://new-eraventures.com/#organization",
+                name: "New Era Ventures",
+                url: "https://new-eraventures.com/",
+                logo: "https://new-eraventures.com/favicon.png",
+                email: contactDetails.email,
+                telephone: contactDetails.phoneDisplay,
+                sameAs: [contactDetails.tiktokUrl, contactDetails.linkedinUrl, contactDetails.xUrl],
+              },
+              {
+                "@type": "WebSite",
+                "@id": "https://new-eraventures.com/#website",
+                url: "https://new-eraventures.com/",
+                name: "New Era Ventures",
+                publisher: { "@id": "https://new-eraventures.com/#organization" },
+              },
+              {
+                "@type": "ItemList",
+                name: "New Era Ventures services",
+                itemListElement: serviceList.map((service, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: service.title,
+                  url: `https://new-eraventures.com/services#${service.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`,
+                })),
+              },
+              {
+                "@type": "FAQPage",
+                mainEntity: faqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                })),
+              },
+            ],
+          }),
+        }}
+      />
       <div className="min-h-screen bg-white text-slate-900">
         <Navbar />
 

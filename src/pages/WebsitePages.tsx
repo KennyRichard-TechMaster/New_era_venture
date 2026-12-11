@@ -40,6 +40,10 @@ function handleImageFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   event.currentTarget.src = "https://placehold.co/1200x700/0F172A/FFFFFF?text=New+Era+Ventures";
 }
 
+function serviceSlug(title: string) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
 function SectionShell({
   title,
   eyebrow,
@@ -148,6 +152,28 @@ export function HomePage() {
         </div>
       </section>
 
+      <section aria-labelledby="popular-services" className="border-y border-orange-100 bg-orange-50/60">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-orange-600">Popular services</p>
+              <h2 id="popular-services" className="mt-1 text-xl font-black text-slate-900">What can we help you with?</h2>
+            </div>
+            <nav aria-label="Popular services" className="flex flex-wrap gap-2">
+              {serviceList.map((service) => (
+                <a
+                  key={service.title}
+                  href={`/services#${serviceSlug(service.title)}`}
+                  className="rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-orange-400 hover:text-orange-700"
+                >
+                  {service.title}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </section>
+
       <SectionShell
         title="Digital solutions for real businesses"
         eyebrow="What we do"
@@ -159,6 +185,7 @@ export function HomePage() {
             return (
               <div
                 key={service.title}
+                id={serviceSlug(service.title)}
                 className="overflow-hidden rounded-[28px] border border-slate-200 bg-slate-50 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <img
@@ -552,6 +579,7 @@ export function ServicesPage() {
           return (
             <div
               key={service.title}
+              id={serviceSlug(service.title)}
               className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm"
             >
               <img

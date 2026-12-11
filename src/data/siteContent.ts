@@ -113,6 +113,54 @@ export const serviceList = [
     learnMore:
       "Whether you need product clarity or a smarter digital system, we help map a direction that reduces risk, improves momentum, and supports sustainable growth.",
   },
+  {
+    title: "Social Media Management",
+    description:
+      "Consistent social media strategy, content planning, publishing, and community support for people and businesses.",
+    image:
+      "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80",
+    details:
+      "Content calendars, captions, branded graphics, publishing support, community management, and monthly performance reporting.",
+    highlights: [
+      "Instagram, TikTok, Facebook, and LinkedIn support",
+      "Content planning and publishing",
+      "Engagement and performance reporting",
+    ],
+    learnMore:
+      "We help individuals and businesses stay visible with a clear content system, stronger creative direction, and reliable day-to-day social media support.",
+  },
+  {
+    title: "Instagram Account Recovery",
+    description:
+      "Guidance and support for recovering disabled, hacked, or inaccessible Instagram accounts through official appeal channels.",
+    image:
+      "https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=900&q=80",
+    details:
+      "Account access assessment, recovery steps, appeal preparation, profile security guidance, and prevention recommendations.",
+    highlights: [
+      "Disabled and hacked account support",
+      "Official appeal and verification guidance",
+      "Account security and prevention setup",
+    ],
+    learnMore:
+      "We help clients understand the right official recovery process and prepare the information needed to submit a clear appeal. We never bypass platform security or request passwords.",
+  },
+  {
+    title: "Videography & Content Production",
+    description:
+      "Professional video coverage and content production for events, brands, businesses, and social media campaigns.",
+    image:
+      "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=80",
+    details:
+      "Event videography, interviews, promotional videos, short-form social content, editing, and delivery-ready exports.",
+    highlights: [
+      "Event and brand videography",
+      "Social media reels and short-form video",
+      "Editing, color, and delivery support",
+    ],
+    learnMore:
+      "From a live event to a product campaign, we plan, capture, and shape footage into content that communicates clearly and gives your brand more to share.",
+  },
 ];
 
 export const portfolioProjects = [
