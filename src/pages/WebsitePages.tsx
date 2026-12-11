@@ -26,6 +26,8 @@ import {
   techStack,
   testimonials,
 } from "../data/siteContent";
+import { getServicePath } from "../data/serviceRoutes";
+import { servicePageCopy } from "../data/servicePages";
 
 function AccentBlock({ className = "" }: { className?: string }) {
   return (
@@ -163,7 +165,7 @@ export function HomePage() {
               {serviceList.map((service) => (
                 <a
                   key={service.title}
-                  href={`/services#${serviceSlug(service.title)}`}
+                  href={getServicePath(service.title)}
                   className="rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-orange-400 hover:text-orange-700"
                 >
                   {service.title}
@@ -196,7 +198,9 @@ export function HomePage() {
                 />
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-slate-900">
-                    {service.title}
+                    <Link to={getServicePath(service.title)} className="hover:text-orange-600">
+                      {service.title}
+                    </Link>
                   </h3>
                   <p className="mt-3 text-sm leading-6 text-slate-600">
                     {service.description}
@@ -590,7 +594,9 @@ export function ServicesPage() {
               />
               <div className="p-6">
                 <h3 className="text-xl font-bold text-slate-900">
-                  {service.title}
+                  <Link to={getServicePath(service.title)} className="hover:text-orange-600">
+                    {service.title}
+                  </Link>
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-slate-600">
                   {service.description}
@@ -689,6 +695,37 @@ export function ServicesPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export function ServiceDetailPage({ slug }: { slug: keyof typeof servicePageCopy }) {
+  const page = servicePageCopy[slug];
+  const service = serviceList.find((item) => getServicePath(item.title) === `/services/${slug}`);
+
+  return (
+    <article className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <div className="grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:items-start">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-orange-500">Services</p>
+          <h1 className="mt-4 max-w-3xl text-4xl font-black text-slate-900 sm:text-5xl">{page.title}</h1>
+          <div className="mt-7 max-w-3xl space-y-5 text-lg leading-8 text-slate-600">
+            {page.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <Link to="/contact" className="mt-8 inline-flex rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">
+            Discuss this service
+          </Link>
+        </div>
+        <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-slate-100">
+          <img src={service?.image} alt={page.title} className="h-[360px] w-full object-cover" onError={handleImageFallback} />
+          <div className="p-6">
+            <h2 className="text-xl font-black text-slate-900">What we can help with</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
+              {(service?.highlights ?? []).map((item) => <li key={item} className="flex items-start gap-2"><AccentBlock /><span>{item}</span></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
   );
 }
 

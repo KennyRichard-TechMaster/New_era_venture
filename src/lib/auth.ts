@@ -15,5 +15,6 @@ export function adminLogout(): void {
 }
 
 export function isAdminLoggedIn(): boolean {
+  if (typeof window === "undefined") return false;
   return localStorage.getItem(AUTH_KEY) === 'true';
 }

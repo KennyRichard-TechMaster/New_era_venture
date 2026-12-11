@@ -3,9 +3,9 @@ import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { Mail, Phone } from "lucide-react";
 import { isAdminLoggedIn } from "./lib/auth";
 import { contactDetails } from "./data/contactDetails";
-import { faqs, serviceList } from "./data/siteContent";
 import logoImage from "../logo.png";
 import Navbar from "./components/Navbar";
+import SEO from "./components/SEO";
 import AIAssistant from "./components/AIAssistant";
 import AdminLogin from "./components/AdminLogin";
 import AdminPanel from "./pages/AdminPanel";
@@ -18,6 +18,7 @@ import {
   PortfolioPage,
   ProductsPage,
   ServicesPage,
+  ServiceDetailPage,
 } from "./pages/WebsitePages";
 
 export default function App() {
@@ -40,52 +41,8 @@ export default function App() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "Organization",
-                "@id": "https://new-eraventures.com/#organization",
-                name: "New Era Ventures",
-                url: "https://new-eraventures.com/",
-                logo: "https://new-eraventures.com/favicon.png",
-                email: contactDetails.email,
-                telephone: contactDetails.phoneDisplay,
-                sameAs: [contactDetails.tiktokUrl, contactDetails.linkedinUrl, contactDetails.xUrl],
-              },
-              {
-                "@type": "WebSite",
-                "@id": "https://new-eraventures.com/#website",
-                url: "https://new-eraventures.com/",
-                name: "New Era Ventures",
-                publisher: { "@id": "https://new-eraventures.com/#organization" },
-              },
-              {
-                "@type": "ItemList",
-                name: "New Era Ventures services",
-                itemListElement: serviceList.map((service, index) => ({
-                  "@type": "ListItem",
-                  position: index + 1,
-                  name: service.title,
-                  url: `https://new-eraventures.com/services#${service.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`,
-                })),
-              },
-              {
-                "@type": "FAQPage",
-                mainEntity: faqs.map((faq) => ({
-                  "@type": "Question",
-                  name: faq.question,
-                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
-                })),
-              },
-            ],
-          }),
-        }}
-      />
       <div className="min-h-screen bg-white text-slate-900">
+        <SEO />
         <Navbar />
 
         <main className="pt-16">
@@ -93,6 +50,15 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/web-development" element={<ServiceDetailPage slug="web-development" />} />
+            <Route path="/services/mobile-app-development" element={<ServiceDetailPage slug="mobile-app-development" />} />
+            <Route path="/services/ui-ux-design" element={<ServiceDetailPage slug="ui-ux-design" />} />
+            <Route path="/services/social-media-management" element={<ServiceDetailPage slug="social-media-management" />} />
+            <Route path="/services/instagram-account-recovery" element={<ServiceDetailPage slug="instagram-account-recovery" />} />
+            <Route path="/services/videography" element={<ServiceDetailPage slug="videography" />} />
+            <Route path="/services/branding" element={<ServiceDetailPage slug="branding" />} />
+            <Route path="/services/digital-growth" element={<ServiceDetailPage slug="digital-growth" />} />
+            <Route path="/services/tech-consulting" element={<ServiceDetailPage slug="tech-consulting" />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/blog" element={<BlogPage />} />
@@ -123,6 +89,20 @@ export default function App() {
                 Strategic digital solutions for businesses ready to scale with
                 clarity and confidence.
               </p>
+            </div>
+
+            <div>
+              <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-white">Services</h3>
+              <ul className="space-y-2 text-sm">
+                {[
+                  ["Web Development", "/services/web-development"],
+                  ["Social Media", "/services/social-media-management"],
+                  ["Instagram Recovery", "/services/instagram-account-recovery"],
+                  ["Videography", "/services/videography"],
+                  ["Branding", "/services/branding"],
+                  ["Digital Growth", "/services/digital-growth"],
+                ].map(([label, href]) => <li key={href}><Link to={href} className="text-orange-100/85 transition hover:text-white">{label}</Link></li>)}
+              </ul>
             </div>
 
             <div>

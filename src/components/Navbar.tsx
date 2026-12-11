@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { navItems } from "../data/siteContent";
 import { contactDetails } from "../data/contactDetails";
+import { serviceRoutes } from "../data/serviceRoutes";
 import logoImage from "../../logo.png";
 
 export default function Navbar() {
@@ -38,16 +39,15 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-2 lg:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.label}
-              to={item.href}
-              className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition ${
-                isCurrent(item.href)
-                  ? "bg-orange-500 text-white shadow-md shadow-orange-500/25"
-                  : "text-slate-700 hover:bg-orange-100 hover:text-orange-900"
-              }`}
-            >
+          {navItems.map((item) => item.label === "Services" ? (
+            <details key={item.label} className="group relative">
+              <summary className={`inline-flex cursor-pointer list-none items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition ${location.pathname.startsWith("/services") ? "bg-orange-500 text-white shadow-md shadow-orange-500/25" : "text-slate-700 hover:bg-orange-100 hover:text-orange-900"}`}>Services</summary>
+              <div className="absolute left-0 top-full z-50 mt-2 w-64 rounded-2xl border border-orange-100 bg-white p-2 shadow-xl">
+                {Object.entries(serviceRoutes).map(([label, href]) => <Link key={href} to={href} className="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-orange-50 hover:text-orange-700">{label === "Brand & Graphics" ? "Branding" : label === "SEO & Growth" ? "Digital Growth" : label.replace(" & Content Production", "")}</Link>)}
+              </div>
+            </details>
+          ) : (
+            <Link key={item.label} to={item.href} className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition ${isCurrent(item.href) ? "bg-orange-500 text-white shadow-md shadow-orange-500/25" : "text-slate-700 hover:bg-orange-100 hover:text-orange-900"}`}>
               {item.label}
             </Link>
           ))}
@@ -95,6 +95,11 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
+
+            <div className="border-t border-orange-200 pt-3">
+              <div className="px-4 pb-2 text-xs font-bold uppercase tracking-[0.2em] text-orange-600">Services</div>
+              {Object.entries(serviceRoutes).map(([label, href]) => <Link key={href} to={href} className="block rounded-xl px-4 py-2 text-sm text-slate-700 hover:bg-orange-100">{label === "Brand & Graphics" ? "Branding" : label === "SEO & Growth" ? "Digital Growth" : label.replace(" & Content Production", "")}</Link>)}
+            </div>
 
             <div className="mt-4">
               <a

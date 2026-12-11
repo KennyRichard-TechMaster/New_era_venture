@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://new-eraventures.com/</loc>
-    <lastmod>2026-05-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://new-eraventures.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://new-eraventures.com/about</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://new-eraventures.com/contact</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://new-eraventures.com/services</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://new-eraventures.com/services/web-development</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://new-eraventures.com/services/mobile-app-development</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://new-eraventures.com/services/ui-ux-design</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://new-eraventures.com/services/social-media-management</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://new-eraventures.com/services/instagram-account-recovery</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://new-eraventures.com/services/videography</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://new-eraventures.com/services/branding</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://new-eraventures.com/services/digital-growth</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://new-eraventures.com/services/tech-consulting</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://new-eraventures.com/portfolio</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://new-eraventures.com/products</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://new-eraventures.com/blog</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://new-eraventures.com/learn</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
 </urlset>
